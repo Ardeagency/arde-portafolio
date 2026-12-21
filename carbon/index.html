@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080A"><meta name="robots" content="noindex,nofollow">
+<title>Te tocó carbón · ARDE</title><meta name="description" content="Feliz Navidad de parte de ARDE.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ARDE Agency">
+<meta property="og:title" content="Te tocó carbón"><meta property="og:description" content="Feliz Navidad de parte de ARDE.">
+<meta property="og:url" content="https://ardeagency.com/carbon/"><meta property="og:image" content="https://ardeagency.com/navidad-2026/carbon.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE: regaño navideño con guiño; ironía seca que se voltea. IDEA: el carbón de los que se portaron mal, encendido por ARDE.
+   PICTURE: un trozo de carbón real sobre negro absoluto, y un cerillo que se raya con el dedo. COLOUR/TYPE: negro, brasa, coral;
+   Editorial New para las frases, Public Sans para lo funcional. LAYOUT: columna de teléfono, objeto arriba, una frase a la vez abajo. */
+
+:root{--ink:#000;--surface:#101114;--line:#24272D;--text:#F4F1EC;--text-2:#B9BCC2;--muted:#7A8089;
+  --coral:#ED453A;--hot:#FFB03B;--serif:"Editorial New",Georgia,serif;--sans:"Public Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/be1d84dd623f.otf) format("opentype");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/842fd5f37ed3.otf) format("opentype");font-weight:200;font-style:italic;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/5d4ece5c6111.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/navidad-2026/8d9483319655.ttf) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.phone{min-height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(18px,env(safe-area-inset-top,0px)) 0 8px}
+header img{height:20px;width:auto;display:block}
+.to{font-size:12px;color:var(--muted)}.to b{color:var(--coral);font-weight:600}
+.snd{appearance:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;font:500 11px var(--sans);padding:7px 11px;cursor:pointer;margin-left:10px}
+.stage{position:relative;width:100%;aspect-ratio:1/1;max-height:50vh;margin:0 auto;max-width:50vh}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.stage canvas{position:absolute;inset:-10%;width:120%;height:120%;pointer-events:none}
+.copy{position:relative;flex:1;display:grid;padding-top:8px}
+.scene{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+.big{font:200 clamp(30px,8.4vw,40px)/1.07 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.big em,.sub em{font-style:italic;color:var(--coral)}
+.sub{font:200 clamp(20px,5.6vw,24px)/1.25 var(--serif);color:var(--text-2);margin:12px 0 0;text-wrap:balance}
+.sub em{color:var(--hot)}
+.act{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{appearance:none;border:0;background:var(--coral);color:#fff;border-radius:999px;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;
+  font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.btn:focus-visible,.snd:focus-visible,.link:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted)}
+.link{appearance:none;background:none;border:0;color:var(--coral);font:500 12px var(--sans);cursor:pointer;padding:8px 0}
+.sig{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sig b{display:block;font:400 18px var(--serif);color:var(--text);margin-bottom:3px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px;font-size:13px;color:var(--text-2);opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+.instant *,.instant *::before{transition:none!important;animation:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.coal{position:absolute;inset:0;transform:translateY(-120%) rotate(-14deg);opacity:0}
+.dropped .coal{animation:drop .75s cubic-bezier(.5,0,.75,0) forwards}
+@keyframes drop{0%{transform:translateY(-120%) rotate(-14deg);opacity:1}80%{transform:translateY(2%) rotate(0)}90%{transform:translateY(-2%)}100%{transform:none;opacity:1}}
+.shake{animation:shake .35s ease .7s}
+@keyframes shake{25%{transform:translate(-3px,1px)}50%{transform:translate(3px,-1px)}75%{transform:translate(-2px,0)}}
+#ember{opacity:0;transition:opacity 2.2s ease}
+.lit #ember{opacity:1}
+.stage::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(237,69,58,.55),rgba(237,69,58,0) 70%);
+  opacity:0;transition:opacity 2.4s ease;filter:blur(20px)}
+.lit .stage::before{opacity:1;animation:breathe 2.6s ease-in-out 2.4s infinite}
+@keyframes breathe{50%{opacity:.7}}
+.match{position:absolute;width:52%;aspect-ratio:1/1;right:-2%;bottom:-4%;transform:translateY(40%);opacity:0;transition:transform .6s ease,opacity .5s ease;touch-action:none;cursor:grab;z-index:2}
+.match img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.match .on{opacity:0;transition:opacity .15s}
+.armed .match{transform:none;opacity:1}
+.struck .match .on{opacity:1}
+.struck .match .off{opacity:0}
+.toCoal .match{transform:translate(-38%,-46%) rotate(-8deg);transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .6s ease}
+.lit .match{opacity:0;transition:opacity 1s ease .9s}
+.flash{position:fixed;inset:0;background:radial-gradient(circle at 70% 55%,rgba(255,226,150,.55),rgba(255,226,150,0) 50%);opacity:0;pointer-events:none;transition:opacity .5s}
+.struck .flash{animation:flash .5s ease}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.swipe{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text)}
+.swipe i{display:inline-block;width:46px;height:2px;background:linear-gradient(90deg,transparent,var(--hot));position:relative;animation:sw 1.4s ease-in-out infinite}
+@keyframes sw{0%{transform:translateX(-8px);opacity:.2}60%{opacity:1}100%{transform:translateX(10px);opacity:0}}
+.vale{margin-top:20px;border:1.5px dashed rgba(237,69,58,.7);border-radius:14px;padding:16px 18px;position:relative;background:rgba(237,69,58,.05)}
+.vale::before,.vale::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.vale::before{left:-9px}.vale::after{right:-9px}
+.vale small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:600;margin-bottom:6px}
+.vale strong{display:block;font:400 26px/1.1 var(--serif)}
+.vale p{margin:8px 0 0;color:var(--text-2);font-size:14px}
+.vale p em{font-style:italic;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.dropped .coal{animation:none;transform:none;opacity:1}.shake{animation:none}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head><body>
+<div class="phone" id="ph">
+  <header><img src="/navidad-2026/f9695a24e532.png" alt="ARDE"><div style="display:flex;align-items:center"><span class="to" id="to">Para <b>ti</b></span><button class="snd" id="snd" type="button" aria-pressed="true">Sonido</button></div></header>
+  <div class="stage" id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div class="coal"><img id="cold" src="/navidad-2026/91b120629c59.jpg" alt="Un trozo de carbón"><img id="ember" src="/navidad-2026/4db07799c0f0.jpg" alt="El carbón encendido, en brasa"></div>
+    <div class="match" id="match" aria-label="Cerillo: desliza el dedo para rayarlo">
+      <img class="off" src="/navidad-2026/e338cd7eb038.png" alt=""><img class="on" src="/navidad-2026/14849b523e18.png" alt="">
+    </div>
+  </div>
+  <div class="flash"></div>
+  <div class="copy">
+    <section class="scene on" id="s0">
+      <p class="big">Dicen que a los que no contestan les llega <em>carbón.</em></p>
+      <div class="act"><button class="btn" id="go0" type="button">¿Y?</button></div>
+    </section>
+    <section class="scene" id="s1">
+      <p class="big">Tú no contestaste.<br><em>Este es el tuyo.</em></p>
+      <div class="act"><button class="btn ghost" id="go1" type="button">…ok</button></div>
+    </section>
+    <section class="scene" id="s2">
+      <p class="big">Pero somos ARDE.</p>
+      <p class="sub"><em>No sabemos regalar nada sin prenderlo.</em></p>
+      <div class="act"><span class="swipe"><i></i>Raya el cerillo con el dedo</span><button class="sr" id="strikeBtn" type="button">Rayar el cerillo</button></div>
+    </section>
+    <section class="scene" id="s3">
+      <p class="big">Feliz Navidad.</p>
+      <p class="sub">Te mandamos carbón… <em>encendido.</em> Para que el 2027 no te agarre en frío.</p>
+      <div class="vale">
+        <small>Vale por una idea</small>
+        <strong>Sin letra pequeña.</strong>
+        <p><em>(Bueno, un poquito: hay que escribirnos.)</em></p>
+      </div>
+      <div class="act"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Canjear 🔥</a><button class="link" id="again" type="button">Volver a empezar</button></div>
+      <div class="sig"><b>Rafa, Manu y Juan Camilo</b>ARDE Agency · AI Craft. Human Vision.</div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+{
+  const CFG = { whatsapp: "" };
+
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ac = null, soundOn = true;
+  $("snd").addEventListener("click", function(){ soundOn = !soundOn; this.textContent = soundOn ? "Sonido" : "Silencio"; this.setAttribute("aria-pressed", soundOn); });
+  function audio(){ if(!soundOn) return null; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){ return null; } return ac; }
+  function noise(ms, freq, gain, type){ const a = audio(); if(!a) return;
+    const len = Math.floor(a.sampleRate*ms/1000), b = a.createBuffer(1,len,a.sampleRate), d = b.getChannelData(0);
+    for(let i=0;i<len;i++){ const env = Math.min(1,i/(a.sampleRate*.01))*Math.pow(1-i/len,1.5); d[i]=(Math.random()*2-1)*env*(Math.random()<.03?1:.35); }
+    const s = a.createBufferSource(); s.buffer = b; const f = a.createBiquadFilter(); f.type = type||"bandpass"; f.frequency.value = freq; f.Q.value = .7;
+    const g = a.createGain(); g.gain.value = gain; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+  function thud(){ const a = audio(); if(!a) return; const o = a.createOscillator(), g = a.createGain(); o.type="sine";
+    o.frequency.setValueAtTime(120,a.currentTime); o.frequency.exponentialRampToValueAtTime(42,a.currentTime+.25);
+    g.gain.setValueAtTime(.9,a.currentTime); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.4); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+.45);
+    noise(180,400,.5,"lowpass"); }
+  function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2800); }
+  // chispas
+  const cv = $("c"), ctx = cv.getContext("2d"); let W=0,H=0, sparks=[], emitRate=0, emitBox=[.3,.35,.4,.3];
+  function rs(){ const d = Math.min(devicePixelRatio||1,2), r = cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); }
+  rs(); new ResizeObserver(rs).observe(cv);
+  let lastT = performance.now();
+  function loop(now){ const dt = Math.min(.05,(now-lastT)/1000); lastT = now; ctx.clearRect(0,0,W,H);
+    const n = reduce ? 0 : emitRate*dt; let k = Math.floor(n); if (Math.random() < n-k) k++; for(let i=0;i<k && i<40;i++){
+      sparks.push({x:W*(emitBox[0]+Math.random()*emitBox[2]), y:H*(emitBox[1]+Math.random()*emitBox[3]), vx:(Math.random()-.5)*40, vy:-40-Math.random()*90, life:0, max:.8+Math.random()*1.4, r:.6+Math.random()*1.4}); }
+    ctx.globalCompositeOperation = "lighter";
+    for(let j=sparks.length-1;j>=0;j--){ const s = sparks[j]; s.life += dt; if(s.life>=s.max){ sparks.splice(j,1); continue; }
+      s.vx += (Math.random()-.5)*60*dt; s.x += s.vx*dt; s.y += s.vy*dt; const q = 1-s.life/s.max;
+      ctx.fillStyle = q>.6 ? "rgba(255,226,150,"+q+")" : "rgba(237,"+Math.round(69+q*100)+",58,"+q+")";
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r*(.5+q),0,Math.PI*2); ctx.fill(); }
+    ctx.globalCompositeOperation = "source-over"; requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+
+  const ph = $("ph"), stage = $("stage"), match = $("match");
+  const who = new URLSearchParams(location.search).get("p");
+  if (who) { $("to").innerHTML = "Para <b></b>"; $("to").querySelector("b").textContent = who; }
+  const wa = $("wa");
+  if (CFG.whatsapp) wa.href = "https://wa.me/" + CFG.whatsapp + "?text=" + encodeURIComponent("🔥");
+  else { wa.href = "mailto:info@ardeagency.com?subject=" + encodeURIComponent("Vale por una idea"); wa.removeAttribute("target"); }
+
+  let step = 0;
+  function show(i){ step = i; document.querySelectorAll(".scene").forEach((s,k)=>s.classList.toggle("on", k===i)); }
+  $("go0").addEventListener("click", () => { show(1); ph.classList.add("dropped"); stage.classList.add("shake"); setTimeout(thud, reduce?0:620); });
+  $("go1").addEventListener("click", () => { show(2); ph.classList.add("armed"); });
+
+  let sx=0, sy=0, dragging=false, struck=false;
+  match.addEventListener("pointerdown", e => { if(step!==2||struck) return; dragging=true; sx=e.clientX; sy=e.clientY; try{match.setPointerCapture(e.pointerId);}catch(x){} });
+  match.addEventListener("pointermove", e => { if(!dragging) return; if(Math.hypot(e.clientX-sx, e.clientY-sy) > 60) strike(); });
+  ["pointerup","pointercancel"].forEach(ev => match.addEventListener(ev, () => dragging=false));
+  stage.addEventListener("pointerdown", e => { if(step===2 && !struck && !e.target.closest(".match")) toast("Desliza el dedo sobre el cerillo."); });
+  $("strikeBtn").addEventListener("click", strike);
+  function strike(){
+    if (struck) return; struck = true; dragging = false;
+    noise(260, 3200, .9); setTimeout(()=>noise(900, 900, .35, "lowpass"), 120);
+    ph.classList.add("struck");
+    setTimeout(() => ph.classList.add("toCoal"), reduce?0:700);
+    setTimeout(() => { ph.classList.add("lit"); emitBox=[.22,.18,.56,.4]; emitRate=14; noise(3000, 2600, .25); }, reduce?0:1550);
+    setTimeout(() => show(3), reduce?0:3900);
+  }
+  $("again").addEventListener("click", () => { ph.className = "phone"; stage.classList.remove("shake"); struck=false; emitRate=0; show(0); });
+  if (new URLSearchParams(location.search).get("state")==="armed"){ ph.classList.add("instant","dropped","armed"); show(2); }
+  if (new URLSearchParams(location.search).get("state")==="toCoal"){ ph.classList.add("instant","dropped","armed","struck","toCoal"); struck=true; show(2); }
+  if (new URLSearchParams(location.search).get("state")==="end"){ ph.classList.add("instant","dropped","armed","struck","toCoal","lit"); emitRate=14; emitBox=[.22,.18,.56,.4]; struck=true; show(3); }
+}
+</script>
+</body></html>

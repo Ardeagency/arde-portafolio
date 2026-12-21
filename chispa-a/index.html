@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080A"><meta name="robots" content="noindex,nofollow">
+<title>Una chispa para 2027 · ARDE</title><meta name="description" content="Esta tarjeta no se abre. Se prende.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ARDE Agency">
+<meta property="og:title" content="Una chispa para 2027"><meta property="og:description" content="Esta tarjeta no se abre. Se prende.">
+<meta property="og:url" content="https://ardeagency.com/chispa-a/"><meta property="og:image" content="https://ardeagency.com/navidad-2026/chispa-a.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* Layout: una sola pantalla negra, columna tipo tarjeta (máx 460px) centrada; texto arriba, bengala en canvas abajo. */
+:root{
+  --ink:#07080A;--surface:#0F1114;--line:#22262D;
+  --text:#F4F1EC;--text-2:#B9BCC2;--muted:#7A8089;
+  --coral:#ED453A;--ember:#8A2418;--hot:#FFB03B;--spark:#FFF2C0;
+  --serif:"Editorial New",Georgia,"Times New Roman",serif;
+  --sans:"Public Sans","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/be1d84dd623f.otf) format("opentype");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/842fd5f37ed3.otf) format("opentype");font-weight:200;font-style:italic;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/5d4ece5c6111.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/bc4018610981.otf) format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/navidad-2026/8d9483319655.ttf) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);font-size:14px;
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0;}
+.stage{height:100%;display:flex;justify-content:center;align-items:stretch;
+  background:radial-gradient(60% 50% at 50% 100%,rgba(138,36,24,var(--glow,0)) 0%,rgba(7,8,10,0) 70%);
+  transition:--glow .8s}
+.card{position:relative;width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden}
+header{display:flex;justify-content:space-between;align-items:center;padding-block:22px 10px;gap:12px}
+header img{height:22px;width:auto;display:block}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+  font-weight:500;text-align:right;min-width:0}
+.eyebrow b{color:var(--coral);font-weight:500}
+.sound{appearance:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  font:500 10px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;cursor:pointer}
+.sound:focus-visible,.cta:focus-visible,.again:focus-visible,.copy:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+
+.words{position:relative;flex:0 0 auto;min-height:172px;display:grid;place-items:start stretch;padding-block:18px 0}
+.words>div{grid-area:1/1;opacity:0;transition:opacity .9s ease,filter .9s ease,transform .9s ease;filter:blur(8px);transform:translateY(6px)}
+.words>div.on{opacity:1;filter:blur(0);transform:none}
+h1{font-family:var(--serif);font-weight:200;font-size:clamp(30px,8.6vw,40px);line-height:1.06;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1 em,.line em{font-style:italic;color:var(--hot)}
+.line{font-family:var(--serif);font-weight:200;font-size:clamp(27px,7.6vw,36px);line-height:1.1;letter-spacing:-.005em;margin:0;text-wrap:balance}
+.line.on{animation:burnin 1.4s ease-out}
+@keyframes burnin{0%{color:var(--hot);text-shadow:0 0 18px rgba(255,176,59,.9),0 0 40px rgba(237,69,58,.5)}
+  100%{color:var(--text);text-shadow:0 0 0 rgba(0,0,0,0)}}
+
+.scene{position:relative;flex:1 1 auto;min-height:220px;touch-action:none;cursor:pointer}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hint{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom,0px));text-align:center;
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;
+  transition:opacity .5s;pointer-events:none}
+.hint small{display:block;letter-spacing:.06em;text-transform:none;font-size:11px;color:var(--muted);margin-top:6px;opacity:.8}
+.card.lit .hint,.card.done .hint{opacity:0}
+.ignite{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* cierre */
+.final{position:absolute;inset:0;display:flex;flex-direction:column;gap:0;
+  opacity:0;pointer-events:none;transition:opacity 1.2s ease .3s;overflow-y:auto;padding-block:22px 28px;
+  background:radial-gradient(70% 45% at 50% 108%,rgba(237,69,58,.22) 0%,rgba(7,8,10,0) 70%),var(--ink)}
+.card.done .final{opacity:1;pointer-events:auto}
+.final .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.final .top img{height:22px;width:auto;display:block}
+.final .top span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.final .mid{margin-block:auto}
+.final .big{font-family:var(--serif);font-weight:200;font-size:clamp(54px,16vw,78px);line-height:.98;letter-spacing:-.02em;margin:0}
+.final .big em{display:block;font-style:italic;color:var(--coral);font-size:.5em;letter-spacing:0;margin-top:8px;line-height:1.1}
+.sig{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.sig strong{font-family:var(--serif);font-weight:400;font-size:19px;letter-spacing:0}
+.sig span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.offer{margin-top:22px;font-family:var(--serif);font-weight:200;font-size:21px;line-height:1.2;color:var(--text-2);text-wrap:balance}
+.offer em{font-style:italic;color:var(--hot)}
+.actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#fff;text-decoration:none;
+  font:600 12px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:13px 18px;border-radius:999px}
+.cta.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.mail{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--text-2);font-size:13px}
+.mail code{font-family:var(--sans);color:var(--text);user-select:text;-webkit-user-select:text;font-size:13px}
+.copy{appearance:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  font:500 10px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;cursor:pointer}
+.foot{padding-top:22px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.again{appearance:none;background:none;border:0;color:var(--coral);font:500 10px/1 var(--sans);letter-spacing:.14em;
+  text-transform:uppercase;cursor:pointer;padding:6px 0}
+@media (prefers-reduced-motion:reduce){.words>div,.final{transition-duration:.2s}.line.on{animation:none}}
+@media (max-height:640px){.words{min-height:140px}h1{font-size:clamp(26px,7.4vw,32px)}.line{font-size:clamp(24px,6.6vw,30px)}
+  .final .big{font-size:clamp(46px,13vw,60px)}}
+
+.line.long{font-size:clamp(23px,6.4vw,30px)}
+.rx{margin:22px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:grid;gap:10px}
+.rx div{display:grid;gap:3px}
+.rx dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);font-weight:600;padding-top:2px}
+.rx dd{margin:0;font-size:14px;line-height:1.4;color:var(--text-2)}
+.final .big small{display:block;font-family:var(--sans);font-style:normal;font-size:13px;letter-spacing:.06em;color:var(--muted);margin-top:8px}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head><body>
+<div class="stage" id="stage">
+<div class="card" id="card">
+  <header>
+    <img src="/navidad-2026/f9695a24e532.png" alt="ARDE">
+    <div style="display:flex;align-items:center;gap:10px;min-width:0">
+      <div class="eyebrow" id="para">Para <b>ti</b></div>
+      <button class="sound" id="sound" type="button" aria-pressed="true">Sonido</button>
+    </div>
+  </header>
+
+  <div class="words" id="words">
+    <div class="on" id="w0"><h1>Esta tarjeta no se abre.<br><em>Se prende.</em></h1></div>
+    <div id="w1"><p class="line">Te íbamos a mandar una canasta navideña. <em>Nos pareció muy 2019.</em></p></div>
+    <div id="w2"><p class="line">Así que te mandamos lo que mejor sabemos hacer: <em>prender cosas.</em></p></div>
+    <div id="w3"><p class="line">Tranquilo, esta chispa no es una propuesta. <em>Esa llega en enero.</em></p></div>
+    <div id="w4"><p class="line">Se apagó. Las buenas ideas también se apagan <em>si nadie las prende.</em></p></div>
+  </div>
+
+  <div class="scene" id="scene">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <button class="ignite" id="ignite" type="button">Encender la chispa</button>
+    <div class="hint" id="hint">Mantén presionado para encenderla<small>Prometemos que no es una propuesta.</small></div>
+  </div>
+
+  <section class="final" id="final" aria-live="polite">
+    <div class="top"><img src="/navidad-2026/f9695a24e532.png" alt="ARDE"><span>Navidad 2026</span></div>
+    <div class="mid">
+    <p class="big">Feliz<br>Navidad<em>y un 2027 que arda.<small>(En el buen sentido.)</small></em></p>
+    <div class="sig"><strong>Rafa, Manu y Juan Camilo</strong><span>ARDE Agency · Human-Directed AI Creative Studio</span><span>Ciudad de México · Medellín</span></div>
+    <p class="offer">Última confesión: en 2027 queremos prender algo contigo. <em>Tú pones la idea, nosotros los cerillos.</em></p>
+    <div class="actions" id="actions">
+      <a class="cta" id="wa" href="#" hidden>Hablemos en enero</a>
+      <a class="cta ghost" id="web" href="https://ardeagency.com" target="_blank" rel="noopener">Ver lo que hicimos este año</a>
+    </div>
+    <div class="mail"><code id="mail">info@ardeagency.com</code><button class="copy" id="copy" type="button">Copiar</button></div>
+    </div>
+    <div class="foot"><span>AI Craft. Human Vision.</span><button class="again" id="again" type="button">Volver a encender</button></div>
+  </section>
+</div>
+</div>
+
+<script>
+(function(){
+  // ---- configuración (editar aquí) ----
+  var CFG = {
+    whatsapp: "",                   // ej. "5215512345678" (sin + ni espacios). Vacío = el botón no se muestra.
+    email: "info@ardeagency.com",
+    web: "https://ardeagency.com",
+    holdMs: 1100,                   // cuánto hay que sostener para que prenda
+    burnMs: 15000                   // cuánto dura encendida la bengala
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var card=$("card"), stage=$("stage"), scene=$("scene"), cv=$("c"), ctx=cv.getContext("2d");
+  var words=[$("w0"),$("w1"),$("w2"),$("w3"),$("w4")];
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // personalización: ?p=Nombre
+  try{
+    var q = new URLSearchParams(location.search), p = q.get("p"), h = (location.hash||"").replace("#","").toLowerCase();
+    var who = p || "";
+    if(who){ $("para").innerHTML = "Para <b></b>"; $("para").querySelector("b").textContent = who; }
+  }catch(e){}
+  $("mail").textContent = CFG.email;
+  $("web").href = CFG.web;
+  if(CFG.whatsapp){ var wa=$("wa"); wa.hidden=false; wa.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent("Hola Rafa, me llegó la chispa. Confieso que me gustó. Hablemos en enero."); }
+
+  // ---- audio: chisporroteo sintetizado (arranca con el gesto del usuario) ----
+  var soundOn = true, ac=null, noiseGain=null, crackleTimer=null;
+  $("sound").addEventListener("click", function(){
+    soundOn = !soundOn; this.setAttribute("aria-pressed", soundOn); this.textContent = soundOn ? "Sonido" : "Silencio";
+    if(noiseGain) noiseGain.gain.setTargetAtTime(soundOn && state==="burning" ? 0.9 : 0, ac.currentTime, 0.1);
+  });
+  function startAudio(){
+    if(!soundOn) return;
+    try{
+      if(!ac){ ac = new (window.AudioContext||window.webkitAudioContext)(); }
+      if(ac.state==="suspended") ac.resume();
+      var len = ac.sampleRate*2, buf = ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0);
+      for(var i=0;i<len;i++){ d[i] = (Math.random()*2-1) * (Math.random()<0.015 ? 1 : 0.18); }
+      var src = ac.createBufferSource(); src.buffer=buf; src.loop=true;
+      var hp = ac.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=2200;
+      var bp = ac.createBiquadFilter(); bp.type="bandpass"; bp.frequency.value=5200; bp.Q.value=0.6;
+      noiseGain = ac.createGain(); noiseGain.gain.value=0;
+      var master = ac.createGain(); master.gain.value=0.28;
+      src.connect(hp); hp.connect(bp); bp.connect(noiseGain); noiseGain.connect(master); master.connect(ac.destination);
+      src.start();
+      noiseGain.gain.setTargetAtTime(0.9, ac.currentTime, 0.15);
+      crackleTimer = setInterval(function(){ if(!soundOn||state!=="burning") return;
+        var g = 0.5 + Math.random()*0.7; noiseGain.gain.setTargetAtTime(g, ac.currentTime, 0.03); }, 90);
+    }catch(e){}
+  }
+  function stopAudio(){
+    if(crackleTimer){ clearInterval(crackleTimer); crackleTimer=null; }
+    if(noiseGain && ac){ noiseGain.gain.setTargetAtTime(0, ac.currentTime, 0.6); }
+  }
+
+  // ---- canvas ----
+  var W=0,H=0,dpr=1;
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio||1, 2);
+    var r = scene.getBoundingClientRect(); W=r.width; H=r.height;
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  resize(); window.addEventListener("resize", resize);
+  if(window.ResizeObserver){ new ResizeObserver(resize).observe(scene); }
+
+  // geometría de la bengala: alambre levemente inclinado
+  function geom(){
+    var x0 = W*0.5 + W*0.06, y0 = H*0.10;   // punta inicial (arriba)
+    var x1 = W*0.5 - W*0.03, y1 = H*0.66;   // fin del recubrimiento
+    var xh = W*0.5 - W*0.07, yh = H*0.92;   // final del mango
+    return {x0:x0,y0:y0,x1:x1,y1:y1,xh:xh,yh:yh};
+  }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+
+  var state="idle", holdT0=0, holdP=0, burnT0=0, prog=0, sparks=[], last=performance.now(), shown=0;
+  var noiseSeed = []; for(var i=0;i<64;i++) noiseSeed.push(Math.random());
+
+  function tip(){ var g=geom(); return {x:lerp(g.x0,g.x1,prog), y:lerp(g.y0,g.y1,prog)}; }
+
+  function emit(n, t){
+    for(var i=0;i<n;i++){
+      var a = Math.random()*Math.PI*2, sp = 120 + Math.random()*360, big = Math.random()<0.08;
+      sparks.push({x:t.x,y:t.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-60,life:0, max: big? 0.8+Math.random()*0.5 : 0.25+Math.random()*0.5, w: big?1.8:1.1, big:big});
+    }
+  }
+
+  function draw(now){
+    var dt = Math.min(0.05,(now-last)/1000); last=now;
+    ctx.clearRect(0,0,W,H);
+    var g = geom(), t = tip();
+
+    // mango (alambre fino)
+    ctx.lineCap="round";
+    ctx.strokeStyle="#3A3E45"; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(g.x1,g.y1); ctx.lineTo(g.xh,g.yh); ctx.stroke();
+    // parte quemada (alambre ceniza, levemente irregular)
+    if(prog>0){
+      ctx.strokeStyle="#2A2C31"; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(g.x0,g.y0);
+      var steps=18; for(var s=1;s<=steps;s++){ var k=s/steps; var px=lerp(g.x0,t.x,k)+ (noiseSeed[s]-0.5)*3, py=lerp(g.y0,t.y,k); ctx.lineTo(px,py);} ctx.stroke();
+    }
+    // recubrimiento sin quemar (grueso, gris oscuro con grano)
+    ctx.strokeStyle="#4A4A4C"; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(t.x,t.y); ctx.lineTo(g.x1,g.y1); ctx.stroke();
+    ctx.strokeStyle="#5C5A57"; ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(t.x+1,t.y); ctx.lineTo(g.x1+1,g.y1); ctx.stroke();
+
+    if(state==="idle" || state==="holding"){
+      // punta fría con un puntito de magnesio y, al sostener, un anillo que se cierra
+      ctx.fillStyle="#9A9A98"; ctx.beginPath(); ctx.arc(g.x0,g.y0,3,0,Math.PI*2); ctx.fill();
+      if(state==="holding"){
+        holdP = Math.min(1,(now-holdT0)/CFG.holdMs);
+        ctx.strokeStyle="rgba(255,176,59,.9)"; ctx.lineWidth=1.5; ctx.beginPath();
+        ctx.arc(g.x0,g.y0,26,-Math.PI/2,-Math.PI/2+holdP*Math.PI*2); ctx.stroke();
+        // brasa que crece mientras sostienes
+        var rg = ctx.createRadialGradient(g.x0,g.y0,0,g.x0,g.y0,10+holdP*18);
+        rg.addColorStop(0,"rgba(255,242,192,"+(0.15+holdP*0.7)+")"); rg.addColorStop(0.4,"rgba(237,69,58,"+(holdP*0.5)+")"); rg.addColorStop(1,"rgba(237,69,58,0)");
+        ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(g.x0,g.y0,30,0,Math.PI*2); ctx.fill();
+        if(reduce? holdP>0.5 : holdP>0.5) emit(Math.round(holdP*2), {x:g.x0,y:g.y0});
+        if(holdP>=1) ignite(now);
+      } else { holdP=0; }
+      // latido suave de la punta en reposo
+      var pulse = 0.35+0.25*Math.sin(now/600);
+      var rg2 = ctx.createRadialGradient(g.x0,g.y0,0,g.x0,g.y0,14);
+      rg2.addColorStop(0,"rgba(255,176,59,"+pulse*0.5+")"); rg2.addColorStop(1,"rgba(255,176,59,0)");
+      ctx.fillStyle=rg2; ctx.beginPath(); ctx.arc(g.x0,g.y0,14,0,Math.PI*2); ctx.fill();
+    }
+
+    if(state==="burning"){
+      prog = Math.min(1,(now-burnT0)/CFG.burnMs);
+      emit(reduce?3:14, t);
+      // palabras sincronizadas con la quema
+      var cue = [0.03,0.34,0.66];
+      for(var i=0;i<cue.length;i++){ if(prog>=cue[i] && shown===i){ show(i+1); } }
+      // resplandor ambiente que sube y baja con chispazos
+      var fl = 0.75+0.25*Math.sin(now/37)+(Math.random()*0.1);
+      var rg3 = ctx.createRadialGradient(t.x,t.y,0,t.x,t.y,70);
+      rg3.addColorStop(0,"rgba(255,242,192,"+(0.9*fl)+")"); rg3.addColorStop(0.18,"rgba(255,176,59,"+(0.55*fl)+")");
+      rg3.addColorStop(0.5,"rgba(237,69,58,"+(0.18*fl)+")"); rg3.addColorStop(1,"rgba(237,69,58,0)");
+      ctx.fillStyle=rg3; ctx.beginPath(); ctx.arc(t.x,t.y,70,0,Math.PI*2); ctx.fill();
+      stage.style.setProperty("--glow", (0.55*fl).toFixed(2));
+      if(prog>=1){ state="dying"; burnT0=now; stopAudio(); }
+    }
+    if(state==="dying"){
+      if(shown!==4) show(4); var k = Math.min(1,(now-burnT0)/3800);
+      if(Math.random()<(1-k)*0.6) emit(2,t);
+      var rg4 = ctx.createRadialGradient(t.x,t.y,0,t.x,t.y,22);
+      rg4.addColorStop(0,"rgba(237,69,58,"+(0.9*(1-k))+")"); rg4.addColorStop(1,"rgba(237,69,58,0)");
+      ctx.fillStyle=rg4; ctx.beginPath(); ctx.arc(t.x,t.y,22,0,Math.PI*2); ctx.fill();
+      stage.style.setProperty("--glow",(0.5*(1-k)).toFixed(2));
+      if(k>=1 && sparks.length===0){ finish(); }
+    }
+
+    // chispas
+    ctx.globalCompositeOperation="lighter";
+    for(var j=sparks.length-1;j>=0;j--){
+      var s=sparks[j]; s.life+=dt; if(s.life>=s.max){ sparks.splice(j,1); continue; }
+      var px=s.x, py=s.y; s.vy+=520*dt; s.vx*=0.985; s.x+=s.vx*dt; s.y+=s.vy*dt;
+      var q = 1-s.life/s.max;
+      ctx.strokeStyle = q>0.6 ? "rgba(255,242,192,"+q+")" : q>0.3 ? "rgba(255,176,59,"+q+")" : "rgba(237,69,58,"+(q*1.2)+")";
+      ctx.lineWidth = s.w*q+0.3; ctx.beginPath(); ctx.moveTo(px,py); ctx.lineTo(s.x,s.y); ctx.stroke();
+      if(s.big && Math.random()<0.25){ // ramificación: la chispa grande revienta en chispitas
+        sparks.push({x:s.x,y:s.y,vx:s.vx*0.4+(Math.random()-0.5)*160,vy:s.vy*0.4+(Math.random()-0.5)*160,life:0,max:0.15+Math.random()*0.2,w:0.8,big:false});
+      }
+    }
+    ctx.globalCompositeOperation="source-over";
+    if(state!=="done") requestAnimationFrame(draw);
+  }
+
+  function show(i){ shown=i; words.forEach(function(w,k){ w.classList.toggle("on", k===i); var l=w.querySelector(".line"); if(l) l.classList.toggle("on", k===i); }); }
+  function ignite(now){ if(state==="burning") return; state="burning"; burnT0=now; prog=0; card.classList.add("lit"); startAudio(); }
+  function finish(){ state="done"; card.classList.add("done"); stage.style.setProperty("--glow","0"); }
+  function reset(){
+    state="idle"; prog=0; holdP=0; sparks=[]; shown=0; card.classList.remove("lit","done"); show(0);
+    stage.style.setProperty("--glow","0"); last=performance.now(); requestAnimationFrame(draw);
+  }
+
+  // sostener para encender
+  function down(e){ if(state!=="idle") return; e.preventDefault(); state="holding"; holdT0=performance.now(); try{ scene.setPointerCapture(e.pointerId);}catch(x){} }
+  function up(e){ if(state==="holding"){ state="idle"; holdP=0; } }
+  scene.addEventListener("pointerdown", down);
+  scene.addEventListener("pointerup", up); scene.addEventListener("pointercancel", up); scene.addEventListener("pointerleave", up);
+  scene.addEventListener("contextmenu", function(e){ e.preventDefault(); });
+  $("ignite").addEventListener("click", function(){ ignite(performance.now()); });
+  $("again").addEventListener("click", reset);
+  $("copy").addEventListener("click", function(){
+    var b=this, txt=CFG.email;
+    var ok=function(){ b.textContent="Copiado"; setTimeout(function(){ b.textContent="Copiar"; },1600); };
+    try{ navigator.clipboard.writeText(txt).then(ok, function(){ selectMail(); }); }catch(e){ selectMail(); }
+    function selectMail(){ try{ var r=document.createRange(); r.selectNodeContents($("mail")); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }catch(x){} }
+  });
+
+  // vista previa del cierre para revisión: ?state=end
+  try{ if(new URLSearchParams(location.search).get("state")==="end"){ prog=1; finish(); } }catch(e){}
+  requestAnimationFrame(draw);
+})();
+</script>
+</body></html>
