@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080A"><meta name="robots" content="noindex,nofollow">
+<title>Para Rafa · ARDE</title><meta name="description" content="Mantén el dedo sobre la piedra.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ARDE Agency">
+<meta property="og:title" content="Para Rafa"><meta property="og:description" content="Mantén el dedo sobre la piedra.">
+<meta property="og:url" content="https://ardeagency.com/para-rafa/"><meta property="og:image" content="https://ardeagency.com/navidad-2026/para-rafa.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* VOICE: gratitud íntima, sin corporativo. IDEA: la obsidiana que Rafa lleva en el bolsillo vuelve a ser fuego.
+   PICTURE: su piedra pulida sobre negro, que se enciende por dentro mientras la sostiene. COLOUR/TYPE: negro, ámbar, coral;
+   Editorial New grande para el texto, un ticket sobrio para la invitación. LAYOUT: columna de teléfono, piedra arriba, frases abajo. */
+
+:root{--ink:#000;--surface:#101114;--line:#24272D;--text:#F4F1EC;--text-2:#B9BCC2;--muted:#7A8089;
+  --coral:#ED453A;--hot:#FFB03B;--serif:"Editorial New",Georgia,serif;--sans:"Public Sans","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/be1d84dd623f.otf) format("opentype");font-weight:200;font-style:normal;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/842fd5f37ed3.otf) format("opentype");font-weight:200;font-style:italic;font-display:swap}
+@font-face{font-family:"Editorial New";src:url(/navidad-2026/5d4ece5c6111.otf) format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(/navidad-2026/8d9483319655.ttf) format("truetype");font-weight:100 900;font-style:normal;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--text);font:15px/1.45 var(--sans);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.phone{min-height:100%;max-width:460px;margin:0 auto;display:flex;flex-direction:column;padding-bottom:max(18px,env(safe-area-inset-bottom,0px));
+  user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:max(18px,env(safe-area-inset-top,0px)) 0 8px}
+header img{height:20px;width:auto;display:block}
+.to{font-size:12px;color:var(--muted)}.to b{color:var(--coral);font-weight:600}
+.snd{appearance:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;font:500 11px var(--sans);padding:7px 11px;cursor:pointer;margin-left:10px}
+.stage{position:relative;width:100%;aspect-ratio:1/1;max-height:50vh;margin:0 auto;max-width:50vh}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.stage canvas{position:absolute;inset:-10%;width:120%;height:120%;pointer-events:none}
+.copy{position:relative;flex:1;display:grid;padding-top:8px}
+.scene{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+.scene.on{opacity:1;transform:none;pointer-events:auto}
+.big{font:200 clamp(30px,8.4vw,40px)/1.07 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.big em,.sub em{font-style:italic;color:var(--coral)}
+.sub{font:200 clamp(20px,5.6vw,24px)/1.25 var(--serif);color:var(--text-2);margin:12px 0 0;text-wrap:balance}
+.sub em{color:var(--hot)}
+.act{margin-top:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn{appearance:none;border:0;background:var(--coral);color:#fff;border-radius:999px;min-height:46px;padding:0 20px;display:inline-flex;align-items:center;gap:8px;
+  font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+.btn:focus-visible,.snd:focus-visible,.link:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.hint{font-size:13px;color:var(--muted)}
+.link{appearance:none;background:none;border:0;color:var(--coral);font:500 12px var(--sans);cursor:pointer;padding:8px 0}
+.sig{margin-top:22px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.sig b{display:block;font:400 18px var(--serif);color:var(--text);margin-bottom:3px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px;font-size:13px;color:var(--text-2);opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+.instant *,.instant *::before{transition:none!important;animation:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.glow{position:absolute;left:23.26%;top:23.26%;width:53.379999999999995%;height:53.64999999999999%;border-radius:30%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle at 46% 58%,rgba(255,200,110,.95) 0%,rgba(255,140,50,.75) 22%,rgba(237,69,58,.55) 45%,rgba(120,20,10,0) 72%);
+  opacity:var(--heat,0);filter:blur(6px)}
+.halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,rgba(237,69,58,.5),rgba(237,69,58,0) 68%);filter:blur(24px);opacity:calc(var(--heat,0)*.9)}
+.ring{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;pointer-events:none}
+.stage{touch-action:none;cursor:pointer}
+.lines{display:grid;gap:10px}
+.ln{font:200 clamp(24px,6.8vw,32px)/1.12 var(--serif);margin:0;opacity:0;filter:blur(6px);transition:opacity 1.2s ease,filter 1.2s ease;text-wrap:balance}
+.ln.on{opacity:1;filter:none}
+.ln em{font-style:italic;color:var(--hot)}
+.ln.last{color:var(--text)}.ln.last em{color:var(--coral)}
+.prompt{margin:4px 0 10px;text-align:center;transition:opacity .5s}
+.heating .prompt{opacity:0}
+.invite{opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1s ease;pointer-events:none;padding-top:26px}
+.invited .invite{opacity:1;transform:none;pointer-events:auto}
+.ticket{margin-top:18px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface)}
+.ticket .row{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;padding:12px 16px;border-top:1px dashed var(--line);font-size:14px}
+.ticket .row:first-child{border-top:0}
+.ticket dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);font-weight:600;padding-top:2px}
+.ticket dd{margin:0;color:var(--text)}
+.ticket dd.tbd{color:var(--muted);font-style:italic}
+.closing{margin-top:34px;padding-top:26px;border-top:1px solid var(--line)}
+.closing p{margin:0 0 14px;font:200 clamp(21px,5.8vw,25px)/1.3 var(--serif);color:var(--text-2)}
+.closing p.big{font:200 clamp(32px,9vw,44px)/1.06 var(--serif);letter-spacing:-.01em;color:var(--text);margin:0}
+@media (max-width:380px){.ticket .row{grid-template-columns:1fr;gap:2px}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head><body>
+<div class="phone" id="ph">
+  <header><img src="/navidad-2026/f9695a24e532.png" alt="ARDE"><div style="display:flex;align-items:center"><span class="to">Para <b>Rafa</b></span><button class="snd" id="snd" type="button" aria-pressed="true">Sonido</button></div></header>
+  <div class="stage" id="stage">
+    <div class="halo"></div>
+    <canvas id="c" aria-hidden="true"></canvas>
+    <img src="/navidad-2026/627e3c2d4497.jpg" alt="Una obsidiana negra pulida">
+    <div class="glow"></div>
+    <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle id="ringc" cx="32" cy="32" r="29" fill="none" stroke="#FFB03B" stroke-width="1.5" stroke-dasharray="182.2" stroke-dashoffset="182.2" transform="rotate(-90 32 32)"/></svg>
+    <button class="sr" id="heatBtn" type="button">Encender la piedra</button>
+  </div>
+  <div class="copy" style="display:block">
+    <p class="hint prompt">Mantén el dedo sobre la piedra.</p>
+    <div class="lines">
+      <p class="ln">La obsidiana nace del fuego más fuerte que existe</p>
+      <p class="ln">y, cuando se enfría, se vuelve la piedra más filosa.</p>
+      <p class="ln">Así te vimos este año: <em>84 puertas, 4 no, y todavía ardiendo.</em></p>
+      <p class="ln last">Gracias por ser <em>nuestro volcán en México.</em></p>
+    </div>
+    <section class="invite" aria-live="polite">
+      <p class="big">Ahora el fuego es <em>para ustedes dos.</em></p>
+      <p class="sub">Una cena de sushi para Rafa y Mariana, de parte de quienes te debemos <em>tantas noches.</em></p>
+      <dl class="ticket">
+        <div class="row"><dt>Dónde</dt><dd id="where"></dd></div>
+        <div class="row"><dt>Cuándo</dt><dd id="when"></dd></div>
+        <div class="row"><dt>A nombre de</dt><dd>Rafael Salinas</dd></div>
+      </dl>
+      <div class="closing">
+        <p>Tú llevas el fuego en el bolsillo.<br>Pero el que arde eres tú.</p>
+        <p class="big">2026 fue la chispa.<br><em>2027 es el incendio.</em><br>Vamos a encender México juntos.</p>
+      </div>
+      <div class="sig"><b>Manu, Juan Camilo y todo ARDE</b>Medellín · Ciudad de México</div>
+      <div class="act"><button class="link" id="again" type="button">Volver a encender</button></div>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script>
+{
+  const CFG = { where: "", when: "Cuando ustedes quieran", holdMs: 1100, burnMs: 13000 };
+
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let ac = null, soundOn = true;
+  $("snd").addEventListener("click", function(){ soundOn = !soundOn; this.textContent = soundOn ? "Sonido" : "Silencio"; this.setAttribute("aria-pressed", soundOn); });
+  function audio(){ if(!soundOn) return null; try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==="suspended") ac.resume(); }catch(e){ return null; } return ac; }
+  function noise(ms, freq, gain, type){ const a = audio(); if(!a) return;
+    const len = Math.floor(a.sampleRate*ms/1000), b = a.createBuffer(1,len,a.sampleRate), d = b.getChannelData(0);
+    for(let i=0;i<len;i++){ const env = Math.min(1,i/(a.sampleRate*.01))*Math.pow(1-i/len,1.5); d[i]=(Math.random()*2-1)*env*(Math.random()<.03?1:.35); }
+    const s = a.createBufferSource(); s.buffer = b; const f = a.createBiquadFilter(); f.type = type||"bandpass"; f.frequency.value = freq; f.Q.value = .7;
+    const g = a.createGain(); g.gain.value = gain; s.connect(f); f.connect(g); g.connect(a.destination); s.start(); }
+  function thud(){ const a = audio(); if(!a) return; const o = a.createOscillator(), g = a.createGain(); o.type="sine";
+    o.frequency.setValueAtTime(120,a.currentTime); o.frequency.exponentialRampToValueAtTime(42,a.currentTime+.25);
+    g.gain.setValueAtTime(.9,a.currentTime); g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.4); o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime+.45);
+    noise(180,400,.5,"lowpass"); }
+  function toast(t){ const el = $("toast"); el.textContent = t; el.classList.add("on"); setTimeout(()=>el.classList.remove("on"), 2800); }
+  // chispas
+  const cv = $("c"), ctx = cv.getContext("2d"); let W=0,H=0, sparks=[], emitRate=0, emitBox=[.3,.35,.4,.3];
+  function rs(){ const d = Math.min(devicePixelRatio||1,2), r = cv.getBoundingClientRect(); W=r.width; H=r.height; cv.width=W*d; cv.height=H*d; ctx.setTransform(d,0,0,d,0,0); }
+  rs(); new ResizeObserver(rs).observe(cv);
+  let lastT = performance.now();
+  function loop(now){ const dt = Math.min(.05,(now-lastT)/1000); lastT = now; ctx.clearRect(0,0,W,H);
+    const n = reduce ? 0 : emitRate*dt; let k = Math.floor(n); if (Math.random() < n-k) k++; for(let i=0;i<k && i<40;i++){
+      sparks.push({x:W*(emitBox[0]+Math.random()*emitBox[2]), y:H*(emitBox[1]+Math.random()*emitBox[3]), vx:(Math.random()-.5)*40, vy:-40-Math.random()*90, life:0, max:.8+Math.random()*1.4, r:.6+Math.random()*1.4}); }
+    ctx.globalCompositeOperation = "lighter";
+    for(let j=sparks.length-1;j>=0;j--){ const s = sparks[j]; s.life += dt; if(s.life>=s.max){ sparks.splice(j,1); continue; }
+      s.vx += (Math.random()-.5)*60*dt; s.x += s.vx*dt; s.y += s.vy*dt; const q = 1-s.life/s.max;
+      ctx.fillStyle = q>.6 ? "rgba(255,226,150,"+q+")" : "rgba(237,"+Math.round(69+q*100)+",58,"+q+")";
+      ctx.beginPath(); ctx.arc(s.x,s.y,s.r*(.5+q),0,Math.PI*2); ctx.fill(); }
+    ctx.globalCompositeOperation = "source-over"; requestAnimationFrame(loop); }
+  requestAnimationFrame(loop);
+
+  const ph = $("ph"), stage = $("stage"), ring = $("ringc"), lines = [...document.querySelectorAll(".ln")];
+  const fill = (id, v) => { const el = $(id); el.textContent = v || "Por confirmar"; el.classList.toggle("tbd", !v); };
+  fill("where", CFG.where); fill("when", CFG.when);
+  emitBox = [.3,.3,.4,.35];
+  let state = "idle", t0 = 0;
+  function tick(now){
+    if (state === "holding"){ const p = Math.min(1,(now-t0)/CFG.holdMs); ring.style.strokeDashoffset = 182.2*(1-p);
+      stage.style.setProperty("--heat", (p*.25).toFixed(3)); if (p>=1) ignite(now); }
+    if (state === "burning"){ const k = Math.min(1,(now-t0)/CFG.burnMs);
+      const heat = .25 + .75*Math.min(1,k*1.6), flick = .92 + .08*Math.sin(now/90) + Math.random()*.04;
+      stage.style.setProperty("--heat", (heat*flick).toFixed(3)); emitRate = 2 + 10*Math.min(1,k*1.6);
+      [0.04,0.26,0.48,0.7].forEach((c,i) => { if (k>=c) lines[i].classList.add("on"); });
+      if (k>=1){ state = "done"; ph.classList.add("invited"); } }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  function ignite(now){ if (state==="burning"||state==="done") return; state="burning"; t0 = now; ring.style.strokeDashoffset = 182.2; ring.style.opacity = 0;
+    ph.classList.add("heating"); noise(1600, 700, .35, "lowpass"); noise(CFG.burnMs, 2400, .08);
+    if (reduce){ lines.forEach(l=>l.classList.add("on")); stage.style.setProperty("--heat",".9"); state="done"; ph.classList.add("invited"); } }
+  stage.addEventListener("pointerdown", e => { if (state!=="idle") return; e.preventDefault(); state="holding"; t0=performance.now(); try{stage.setPointerCapture(e.pointerId);}catch(x){} });
+  const up = () => { if (state==="holding"){ state="idle"; ring.style.strokeDashoffset = 182.2; stage.style.setProperty("--heat","0"); } };
+  ["pointerup","pointercancel","pointerleave"].forEach(ev => stage.addEventListener(ev, up));
+  stage.addEventListener("contextmenu", e => e.preventDefault());
+  $("heatBtn").addEventListener("click", () => ignite(performance.now()));
+  $("again").addEventListener("click", () => { state="idle"; ring.style.opacity=1; emitRate=0; stage.style.setProperty("--heat","0");
+    lines.forEach(l=>l.classList.remove("on")); ph.classList.remove("heating","invited"); window.scrollTo(0,0); });
+  if (new URLSearchParams(location.search).get("state")==="end"){ state="done"; lines.forEach(l=>l.classList.add("on")); stage.style.setProperty("--heat",".9"); emitRate=8; ph.classList.add("instant","heating","invited"); }
+}
+</script>
+</body></html>
